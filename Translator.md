@@ -1,4 +1,4 @@
-# Translator
+# [Translator](https://github.com/OsOmE1/Il2CppTranslator/blob/master/Translator/Translator.cs), [ITranslator](https://github.com/OsOmE1/Il2CppTranslator/blob/master/Translator/ITranslator.cs), [TranslatorAttribute](https://github.com/OsOmE1/Il2CppTranslator/blob/master/Translator/TranslatorAttribute.cs)
 Every class you want to translate should have the Translator attribute and implement the ITranslator interface.
 ```CS
 [Translator("YourClassname")]
