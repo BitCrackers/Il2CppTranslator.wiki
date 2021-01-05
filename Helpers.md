@@ -1,4 +1,4 @@
-# Helpers
+# [Helpers](https://github.com/OsOmE1/Il2CppTranslator/blob/master/Util/Helpers.cs)
 The helpers class contains a selection of static methods you can use to navigate around the **TypeModel** created by [Il2CppInspector](https://github.com/djkaty/Il2CppInspector).  
 To use the class make sure to first call the `Helpers.Initialize()` function in your **PostProcessTypeModel** function with the TypeModel provided as argument.
 ```CS
