@@ -1,4 +1,4 @@
-# FieldTranslator
+# [FieldTranslator](https://github.com/OsOmE1/Il2CppTranslator/blob/master/Translator/FieldTranslator.cs)
 The FieldTranslator class is used to translate fields with your parameters.  
 FieldTranslators should be added to your translator in the **Translate** function with the `Translator.AddField()` function.  
 
