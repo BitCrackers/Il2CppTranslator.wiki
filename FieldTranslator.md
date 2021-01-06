@@ -5,27 +5,27 @@ FieldTranslators should be added to your TypeTranslator in the **TranslateFields
 ### Examples for FieldTranslators and use cases
 Translating a field name by field offset:
 ```CS
-_type.Add(new FieldTranslator() { Offset = 0x0, Name = "YourFieldName", TranslateName = true });
+_type.AddField(new FieldTranslator() { Offset = 0x0, Name = "YourFieldName", TranslateName = true });
 ```
 Translating a type name by field offset:
 ```CS
-_type.Add(new FieldTranslator() { Offset = 0x0, TypeName = "YourTypeName", TranslateType = true });
+_type.AddField(new FieldTranslator() { Offset = 0x0, TypeName = "YourTypeName", TranslateType = true });
 ```
 Translating a type name by field name:
 ```CS
-_type.Add(new FieldTranslator() { Name = "YourFieldName", TypeName = "YourTypeName", TranslateType = true });
+_type.AddField(new FieldTranslator() { Name = "YourFieldName", TypeName = "YourTypeName", TranslateType = true });
 ```
 Translating a type inside a genric type like **List**, **Dictionary**, **HashSet**, etc by field name.
 ```CS
-_type.Add(new FieldTranslator() { Name = "YourFieldName", GenericIndex = 0/1, TypeName = "YourTypeName", TranslateType = true });
+_type.AddField(new FieldTranslator() { Name = "YourFieldName", GenericIndex = 0/1, TypeName = "YourTypeName", TranslateType = true });
 ```
 Translating a type inside a genric type like **List**, **Dictionary**, **HashSet**, etc by field offset.
 ```CS
-_type.Add(new FieldTranslator() { Offset = 0x0, GenericIndex = 0/1, TypeName = "YourTypeName", TranslateType = true });
+_type.AddField(new FieldTranslator() { Offset = 0x0, GenericIndex = 0/1, TypeName = "YourTypeName", TranslateType = true });
 ```
 You can also add your own custom field translator
 ```CS
-_type.Add(new FieldTranslator() { /*arguments*/ });
+_type.AddField(new FieldTranslator() { /*arguments*/ });
 ```
 
 The FieldTranslator members are as follows
