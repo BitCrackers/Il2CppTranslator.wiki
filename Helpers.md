@@ -25,5 +25,5 @@ IList<TypeInfo> GetTypeWithNumStaticFields(int count);
 ```CS
 TypeInfo FindTypeWithSequence(IEnumerable<string> sequence);
 
-Helpers.FieldSequenceEqual(new string[] { "*", "*", "Single", "Single", "AudioClip", "ParticleSystem", "*", "*", "Single", "Collider2D", "*", "Coroutine" });
+Helpers.FieldSequenceEqual(new List<string>() { "*", "*", "Single", "Single", "AudioClip", "ParticleSystem", "*", "*", "Single", "Collider2D", "*", "Coroutine" });
 ```
