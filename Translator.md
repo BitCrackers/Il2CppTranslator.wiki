@@ -1,29 +1,27 @@
-# [Translator](https://github.com/OsOmE1/Il2CppTranslator/blob/master/Translator/Translator.cs), [ITranslator](https://github.com/OsOmE1/Il2CppTranslator/blob/master/Translator/ITranslator.cs), [TranslatorAttribute](https://github.com/OsOmE1/Il2CppTranslator/blob/master/Translator/TranslatorAttribute.cs)
-Every class you want to translate should implement the ITranslator interface.
+# [Translator](https://github.com/BitCrackers/Il2CppTranslator/blob/master/Translator.cs), [TranslatorAttribute](https://github.com/BitCrackers/Il2CppTranslator/blob/master/Attributes/TranslatorAttribute.cs), [TranslatorFieldOffsetAttribute](https://github.com/BitCrackers/Il2CppTranslator/blob/master/Attributes/TranslatorFieldOffsetAttribute.cs)
+Every struct you want to translate should have the Translator attribute.
 ```CS
-class YourClassname : ITranslator {
+[Translator]
+public struct YourStruct
 ```
-This class is used in your main plugin file in the **PostProcessTypeModel** function.
+This struct is used in your main plugin file in the **PostProcessTypeModel** function.  
 To start the translation process call the **StartTranslating** function.
 ```CS
 Translator.StartTranslating(this)
 ```
-This will locate all the classes with the Translator attribute.
-Your class should implement the following functions.
+This will locate all the structs with the Translator attribute.  
+All the fields in your struct should have the TranslatorFieldOffsetAttribute attribute.  
 ```CS
-public void Initialize() {
-void TranslateFields() {
-void TranslateMethods() {
-void TranslateDerivedTypes() {
+[TranslatorFieldOffset(0x0)] static public object YourStaticField;
+[TranslatorFieldOffset(0x08)] public int YourPublicInt;
 ```
-It should also contain the following members.
+If you want the translator to resolve your field type make sure to specify it as follows.  
 ```CS
-public string Name { get; }
-public List<System.Type> Dependencies { get; }
+[TranslatorFieldOffset(0x0)] public YourType YourFieldName;
 ```
-The **Initialize** function should attempt to find the class that you are looking for and save it in the instance of your translator eg.  
+If you don't want to resolve it use an object as follows.
 ```CS
-TypeTranslator _type;
+[TranslatorFieldOffset(0x0)] public object YourFieldName;
 ```
-The **TranslateFields** function should include all your code that attempts to translate the class like FieldTranslators.
-The same goes for the other Translate... functions.  
+Any primitive will be used to create a sequence used for translation e.g.  
+`bool, byte, sbyte, short, ushort, int, uint, long, ulong, IntPtr, UIntPtr, char, double, and float.`  
